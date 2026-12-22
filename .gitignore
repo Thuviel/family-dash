@@ -1,0 +1,4 @@
+node_modules/
+dist/
+src/js/config.js
+.DS_Store

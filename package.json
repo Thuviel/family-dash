@@ -1,0 +1,23 @@
+{
+  "name": "family-dash",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Static household planner powered by Google Calendar and Google Sheets.",
+  "scripts": {
+    "dev": "node scripts/serve.mjs src",
+    "build": "rollup -c",
+    "preview": "npm run build && node scripts/serve.mjs dist",
+    "start": "node server.mjs",
+    "auth:token": "node scripts/get-refresh-token.mjs",
+    "test": "node --test test/unit/*.test.mjs",
+    "test:e2e": "npm run build && node test/e2e/smoke.mjs"
+  },
+  "devDependencies": {
+    "@rollup/plugin-terser": "^0.4.4",
+    "html-minifier-terser": "^7.2.0",
+    "lightningcss": "^1.29.2",
+    "puppeteer": "^24.0.0",
+    "rollup": "^4.34.0"
+  }
+}

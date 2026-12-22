@@ -1,0 +1,450 @@
+/* Shared illustrated header banner layout for themed modes. */
+.app-header.has-scene {
+  position: relative;
+  overflow: hidden;
+  border: 2px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+}
+
+.header-scene-wrap {
+  position: absolute;
+  inset-block: 0;
+  right: 0;
+  height: 100%;
+  aspect-ratio: 16 / 9;
+  max-width: 48%;
+  pointer-events: none;
+  z-index: 1;
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 18%);
+  mask-image: linear-gradient(to right, transparent 0%, #000 18%);
+}
+
+.header-scene {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: right center;
+}
+
+@media (min-width: 900px) {
+  .app-header.has-scene {
+    min-height: 204px;
+    padding: var(--space-4) var(--space-5);
+  }
+
+  .app-header.has-scene .header-content {
+    position: relative;
+    z-index: 2;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    gap: var(--space-3);
+    max-width: calc(100% - 350px);
+  }
+}
+
+@media (max-width: 899px) {
+  .app-header.has-scene {
+    flex-direction: column;
+    align-items: stretch;
+    padding: 0;
+    gap: 0;
+  }
+
+  .app-header.has-scene .header-scene-wrap {
+    position: relative;
+    inset: auto;
+    width: 100%;
+    height: auto;
+    max-width: none;
+    aspect-ratio: 16 / 8.5;
+    max-height: 205px;
+    -webkit-mask-image: none;
+    mask-image: none;
+    border-bottom: 2px solid var(--border);
+  }
+
+  .app-header.has-scene .header-content {
+    padding: var(--space-3);
+    background: var(--surface);
+  }
+
+  .app-header.has-scene .pokedex-lights {
+    flex: 1 0 100%;
+  }
+}
+
+.app-header.has-scene .icon-btn,
+.app-header.has-scene .sync-pill:not(.is-demo):not(.is-warn) {
+  background: color-mix(in oklab, var(--surface) 92%, transparent);
+}
+
+/* Pokédex indicator lights bar for the Pokémon theme header. */
+.pokedex-lights {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.pokedex-lens {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 32%, #e0f2fe 0%, #38bdf8 45%, #0284c7 100%);
+  border: 2.5px solid #ffffff;
+  box-shadow: 0 0 0 1.5px #1e293b, 0 2px 6px rgba(2, 132, 199, 0.35);
+}
+
+.pokedex-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  border: 1.5px solid #1e293b;
+}
+
+.pokedex-dot.is-red {
+  background: #ef4444;
+}
+
+.pokedex-dot.is-yellow {
+  background: #facc15;
+}
+
+.pokedex-dot.is-green {
+  background: #22c55e;
+}
+
+:root[data-style='pokemon'][data-theme='dark'] .pokedex-dot {
+  border-color: rgba(241, 245, 249, 0.72);
+  box-shadow: 0 0 6px rgba(255, 255, 255, 0.22);
+}
+
+/* Pokémon-inspired theme (Pokédex light and midnight dark). */
+:root[data-style='pokemon'] {
+  --bg: #edf2f9;
+  --surface: #ffffff;
+  --surface-alt: #f4f7fc;
+  --surface-hover: #e6eef9;
+  --border: #c5d2e4;
+  --border-strong: #64748b;
+  --ink: #111827;
+  --ink-muted: #334155;
+  --ink-soft: #475569;
+  --accent: #c81e1e;
+  --accent-hover: #a61616;
+  --accent-soft: #fee2e2;
+  --accent-ink: #ffffff;
+  --done: #15803d;
+  --done-soft: #dcfce7;
+  --warn-bg: #fef3c7;
+  --warn-ink: #854d0e;
+  --error-bg: #fee2e2;
+  --error-ink: #991b1b;
+  --note-bg: #fefce8;
+  --note-pinned-bg: #fef08a;
+  --shadow-sm: 0 2px 0 rgba(17, 24, 39, 0.08), 0 8px 20px rgba(29, 78, 216, 0.06);
+  --shadow-lg: 0 20px 50px rgba(15, 23, 42, 0.26);
+  --poke-header-bg: linear-gradient(180deg, #cdebf2 0%, #ebf7f8 62%, #d8eed2 100%);
+  --poke-secondary: #1d4ed8;
+  --poke-secondary-ink: #ffffff;
+  --poke-gold: #854d0e;
+  --poke-gold-border: #eab308;
+  --poke-gold-soft: #fef9c3;
+  --poke-ball-top: #dc2626;
+  --poke-ball-band: #1e293b;
+  --poke-ball-bottom: #ffffff;
+  --poke-ball-ring: #1e293b;
+}
+
+:root[data-style='pokemon'][data-theme='dark'] {
+  --bg: #0c1322;
+  --surface: #151f33;
+  --surface-alt: #1d2a44;
+  --surface-hover: #253657;
+  --border: #2c3e60;
+  --border-strong: #64748b;
+  --ink: #f1f5f9;
+  --ink-muted: #cbd5e1;
+  --ink-soft: #94a3b8;
+  --accent: #f05252;
+  --accent-hover: #f87171;
+  --accent-soft: #331820;
+  --accent-ink: #0f172a;
+  --done: #4ade80;
+  --done-soft: #143026;
+  --warn-bg: #33270d;
+  --warn-ink: #fde047;
+  --error-bg: #3b1a1f;
+  --error-ink: #fca5a5;
+  --note-bg: #1c263b;
+  --note-pinned-bg: #2e2915;
+  --shadow-sm: 0 2px 0 rgba(0, 0, 0, 0.4), 0 10px 24px rgba(0, 0, 0, 0.28);
+  --shadow-lg: 0 24px 56px rgba(0, 0, 0, 0.6);
+  --poke-header-bg: linear-gradient(180deg, #0e162c 0%, #132340 68%, #122536 100%);
+  --poke-secondary: #60a5fa;
+  --poke-secondary-ink: #0c1322;
+  --poke-gold: #facc15;
+  --poke-gold-border: #ca8a04;
+  --poke-gold-soft: #2d2814;
+  --poke-ball-top: #ef4444;
+  --poke-ball-band: #0f172a;
+  --poke-ball-bottom: #f1f5f9;
+  --poke-ball-ring: #94a3b8;
+}
+
+:root[data-style='pokemon'] .app-header {
+  background: var(--poke-header-bg);
+  border-top: 5px solid var(--accent);
+}
+
+:root[data-style='pokemon'] .panel {
+  border-width: 2px;
+}
+
+:root[data-style='pokemon'] .chip.is-active {
+  background: var(--poke-secondary);
+  color: var(--poke-secondary-ink);
+}
+
+:root[data-style='pokemon'] .points-badge {
+  background: var(--poke-gold-soft);
+  color: var(--poke-gold);
+  border: 1px solid var(--poke-gold-border);
+}
+
+:root[data-style='pokemon'] .note-card.is-pinned {
+  border-color: var(--poke-gold-border);
+}
+
+:root[data-style='pokemon'] .check-box {
+  position: relative;
+  border-radius: 50%;
+  border-color: var(--poke-ball-ring);
+  background: linear-gradient(
+    to bottom,
+    var(--poke-ball-top) 0 43%,
+    var(--poke-ball-band) 43% 57%,
+    var(--poke-ball-bottom) 57% 100%
+  );
+}
+
+:root[data-style='pokemon'] .check-box::after {
+  content: '';
+  position: absolute;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #ffffff;
+  border: 1.5px solid var(--poke-ball-band);
+}
+
+:root[data-style='pokemon'] .check-row.is-done .check-box {
+  background: var(--done);
+  border-color: var(--done);
+}
+
+:root[data-style='pokemon'] .check-row.is-done .check-box::after {
+  display: none;
+}
+
+:root[data-style='pokemon'] .brand-emblem {
+  color: var(--accent);
+}
+
+/* Mario-inspired theme (Mushroom Kingdom light and Starlight Castle dark). */
+:root[data-style='mario'] {
+  --bg: #dff0fc;
+  --surface: #fffefb;
+  --surface-alt: #f1f8fd;
+  --surface-hover: #e2effb;
+  --border: #9bc0dd;
+  --border-strong: #4e6f8c;
+  --ink: #1a2138;
+  --ink-muted: #394563;
+  --ink-soft: #4c5b7c;
+  --accent: #cf2017;
+  --accent-hover: #ae1911;
+  --accent-soft: #fde4e2;
+  --accent-ink: #ffffff;
+  --done: #15803d;
+  --done-soft: #dcfce7;
+  --warn-bg: #fff3c4;
+  --warn-ink: #8a5000;
+  --error-bg: #fde4e2;
+  --error-ink: #991b1b;
+  --note-bg: #fff9db;
+  --note-pinned-bg: #ffec99;
+  --radius-lg: 18px;
+  --radius-md: 12px;
+  --radius-sm: 10px;
+  --shadow-sm: 0 4px 0 #b7d3e8, 0 8px 18px rgba(26, 33, 56, 0.08);
+  --shadow-lg: 0 6px 0 rgba(26, 33, 56, 0.2), 0 20px 48px rgba(26, 33, 56, 0.24);
+  --mario-sky: linear-gradient(180deg, #cbe6fa 0%, #e4f3fd 40%, #f3f9fe 100%);
+  --mario-header-bg: linear-gradient(180deg, #a7dff5 0%, #e4f6fc 68%, #cce8be 100%);
+  --mario-btn-lip: #8f140d;
+  --mario-ghost-lip: #b7d3e8;
+  --mario-coin: #8a5000;
+  --mario-coin-border: #d99700;
+  --mario-coin-soft: #fff3c4;
+  --mario-qblock-bg: #facc15;
+  --mario-qblock-border: #92400e;
+  --mario-qblock-ink: #78350f;
+}
+
+:root[data-style='mario'][data-theme='dark'] {
+  --bg: #11162a;
+  --surface: #1b233d;
+  --surface-alt: #232d4d;
+  --surface-hover: #2c385e;
+  --border: #3a4a78;
+  --border-strong: #6b7fae;
+  --ink: #f4f7ff;
+  --ink-muted: #c7d2ee;
+  --ink-soft: #96a5cc;
+  --accent: #ff5c52;
+  --accent-hover: #ff7870;
+  --accent-soft: #3a1d26;
+  --accent-ink: #11162a;
+  --done: #38d679;
+  --done-soft: #143227;
+  --warn-bg: #332910;
+  --warn-ink: #ffd43b;
+  --error-bg: #3b1c23;
+  --error-ink: #ff9c95;
+  --note-bg: #26293d;
+  --note-pinned-bg: #362d13;
+  --shadow-sm: 0 4px 0 #090c18, 0 10px 22px rgba(0, 0, 0, 0.34);
+  --shadow-lg: 0 6px 0 #070a14, 0 22px 56px rgba(0, 0, 0, 0.6);
+  --mario-sky: linear-gradient(180deg, #0c1020 0%, #141c36 100%);
+  --mario-header-bg: linear-gradient(180deg, #131232 0%, #1e214d 68%, #15213d 100%);
+  --mario-btn-lip: #b52b23;
+  --mario-ghost-lip: #0c1020;
+  --mario-coin: #ffd43b;
+  --mario-coin-border: #d99700;
+  --mario-coin-soft: #332910;
+  --mario-qblock-bg: #facc15;
+  --mario-qblock-border: #ca8a04;
+  --mario-qblock-ink: #78350f;
+}
+
+:root[data-style='mario'] body {
+  background: var(--mario-sky);
+}
+
+:root[data-style='mario'] .chip.is-active,
+:root[data-style='mario'] .weekday-option input:checked + .weekday-pill {
+  background: var(--accent);
+  color: var(--accent-ink);
+  box-shadow: 0 2px 0 var(--mario-btn-lip);
+}
+
+:root[data-style='mario'] .app-header {
+  background: var(--mario-header-bg);
+}
+
+:root[data-style='mario'] .panel,
+:root[data-style='mario'] .modal-card,
+:root[data-style='mario'] .settings-drawer {
+  border-width: 2px;
+}
+
+:root[data-style='mario'] .primary-btn {
+  box-shadow: 0 3px 0 var(--mario-btn-lip);
+}
+
+:root[data-style='mario'] .primary-btn:active {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 var(--mario-btn-lip);
+}
+
+:root[data-style='mario'] .ghost-btn,
+:root[data-style='mario'] .icon-btn {
+  border: 2px solid var(--border);
+  box-shadow: 0 3px 0 var(--mario-ghost-lip);
+}
+
+:root[data-style='mario'] .ghost-btn:active,
+:root[data-style='mario'] .icon-btn:active {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 var(--mario-ghost-lip);
+}
+
+:root[data-style='mario'] .points-badge,
+:root[data-style='mario'] .check-points {
+  background: var(--mario-coin-soft);
+  color: var(--mario-coin);
+  border: 1.5px solid var(--mario-coin-border);
+  border-radius: var(--radius-pill);
+  padding: 2px 9px;
+}
+
+:root[data-style='mario'] .note-card {
+  border-width: 2px;
+  border-color: var(--mario-coin-border);
+}
+
+:root[data-style='mario'] .check-box {
+  border-radius: 7px;
+  background: var(--mario-qblock-bg);
+  border-color: var(--mario-qblock-border);
+  box-shadow: inset 0 -2px 0 rgba(146, 64, 14, 0.28);
+}
+
+:root[data-style='mario'] .check-box::before {
+  content: '?';
+  font-size: 0.9rem;
+  font-weight: 800;
+  line-height: 1;
+  color: var(--mario-qblock-ink);
+}
+
+:root[data-style='mario'] .check-row.is-done .check-box {
+  background: var(--done);
+  border-color: var(--done);
+  box-shadow: none;
+}
+
+:root[data-style='mario'] .check-row.is-done .check-box::before {
+  content: none;
+}
+
+:root[data-style='mario'] .brand-emblem {
+  color: var(--mario-coin-border);
+}
+
+/* Forced Colors Mode (High Contrast) fallbacks across all themes. */
+@media (forced-colors: active) {
+  .header-scene-wrap,
+  .pokedex-lights {
+    display: none;
+  }
+
+  .panel,
+  .app-header,
+  .theme-card,
+  .check-box {
+    border: 2px solid CanvasText;
+    background: Canvas;
+    box-shadow: none;
+  }
+
+  .check-box::before,
+  .check-box::after {
+    display: none;
+    content: none;
+  }
+
+  .theme-card[aria-pressed='true'],
+  .weekday-option input:checked + .weekday-pill {
+    border-color: Highlight;
+    background: Highlight;
+    color: HighlightText;
+    outline: 2px solid Highlight;
+  }
+
+  .theme-swatch-seg {
+    forced-color-adjust: none;
+  }
+}

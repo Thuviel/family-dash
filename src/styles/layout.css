@@ -1,0 +1,192 @@
+#app {
+  max-width: 1480px;
+  margin: 0 auto;
+  padding: var(--space-4);
+  padding-bottom: calc(5.5rem + env(safe-area-inset-bottom, 0px));
+}
+
+.app-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  margin-bottom: var(--space-4);
+  padding: var(--space-2) var(--space-1);
+}
+
+.header-content {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  width: 100%;
+  min-width: 0;
+}
+
+.header-clock-group {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-4);
+  min-width: 0;
+}
+
+.live-clock {
+  font-size: clamp(2.1rem, 4.2vw, 3.1rem);
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.header-date-group {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.live-date {
+  font-size: clamp(1rem, 1.8vw, 1.25rem);
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.brand-subtitle {
+  font-size: 0.85rem;
+  color: var(--ink-soft);
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  flex-shrink: 0;
+}
+
+.banners {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin-bottom: var(--space-4);
+}
+
+.dashboard {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-4);
+  align-items: start;
+}
+
+/* Mobile single-panel tab switching. */
+@media (max-width: 899px) {
+  .app-header,
+  .header-content {
+    flex-wrap: wrap;
+    gap: var(--space-2);
+  }
+
+  .header-clock-group {
+    gap: var(--space-3);
+  }
+
+  .sync-pill {
+    display: none;
+  }
+
+  .dashboard .panel {
+    display: none;
+  }
+
+  .dashboard[data-active-tab='calendar'] .panel-calendar,
+  .dashboard[data-active-tab='chores'] .panel-chores,
+  .dashboard[data-active-tab='shopping'] .panel-shopping,
+  .dashboard[data-active-tab='meals'] .panel-meals,
+  .dashboard[data-active-tab='more'] .panel-notes,
+  .dashboard[data-active-tab='more'] .panel-dates {
+    display: flex;
+  }
+}
+
+.bottom-nav {
+  position: fixed;
+  inset-inline: 0;
+  bottom: 0;
+  z-index: 20;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+  padding: var(--space-1) var(--space-2) calc(var(--space-2) + env(safe-area-inset-bottom, 0px));
+}
+
+.nav-tab {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  min-height: 52px;
+  font-size: 0.72rem;
+  font-weight: 500;
+  color: var(--ink-muted);
+  border-radius: var(--radius-md);
+  transition: color 140ms ease, background-color 140ms ease;
+}
+
+.nav-tab.is-active {
+  color: var(--accent);
+  background: var(--accent-soft);
+  font-weight: 600;
+}
+
+/* Tablet landscape and desktop multi-panel layout. */
+@media (min-width: 900px) {
+  #app {
+    padding: var(--space-5) var(--space-6) var(--space-6);
+  }
+
+  .dashboard {
+    grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+    gap: var(--space-5);
+  }
+
+  .panel-calendar {
+    grid-column: 1;
+    grid-row: 1 / span 2;
+    align-self: stretch;
+  }
+
+  .panel-chores {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .panel-shopping {
+    grid-column: 2;
+    grid-row: 2;
+  }
+
+  .panel-meals {
+    grid-column: 1 / -1;
+    grid-row: 3;
+  }
+
+  .panel-notes {
+    grid-column: 1;
+    grid-row: 4;
+    align-self: stretch;
+  }
+
+  .panel-dates {
+    grid-column: 2;
+    grid-row: 4;
+    align-self: stretch;
+  }
+
+  .bottom-nav {
+    display: none;
+  }
+}
